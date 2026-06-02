@@ -1,0 +1,249 @@
+/*==================================================
+  Global and Layout Styles
+==================================================*/
+
+:root {
+  /* Define custom properties for colors and fonts for better maintainability */
+  --color-primary: #a052ff; /* Change: A brighter, more visible purple */
+  --color-accent: #fcd34d;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #a0aec0;
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+  --color-bg-card: rgba(255, 255, 255, 0.08);
+  --color-border-card: rgba(255, 255, 255, 0.2);
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: var(--color-text-primary);
+  background: url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1920&q=80")
+    no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Adds a preloader animation for a smoother loading experience */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-overlay);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-overlay);
+  backdrop-filter: blur(8px); /* Increased blur */
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*==================================================
+  Component-Specific Styles
+==================================================*/
+
+.container {
+  background: var(--color-bg-card);
+  border-radius: 20px; /* Slightly larger border-radius */
+  padding: 3rem; /* Increased padding */
+  max-width: 550px; /* Slightly wider */
+  width: 90%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); /* More pronounced shadow */
+  backdrop-filter: blur(16px); /* Increased blur */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-card);
+  text-align: center;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 2.5em; /* Larger heading */
+  font-weight: 800; /* Bolder */
+  margin-bottom: 1.5rem;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.75rem; /* Increased spacing */
+}
+
+label {
+  font-weight: 600; /* Bolder label text */
+  color: var(--color-text-primary);
+}
+
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 1rem; /* Increased padding */
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-card);
+  background-color: var(--color-bg-overlay);
+  color: var(--color-text-primary);
+  transition: all 0.3s ease;
+}
+
+input[type="file"]:hover,
+textarea:hover {
+  border-color: var(--color-accent);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(224, 213, 234, 0.4);
+}
+
+/* Button styling */
+button,
+.button-link {
+  display: inline-block;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  font-size: 1.1em;
+  font-weight: 700;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+}
+
+button:hover,
+.button-link:hover {
+  background-color: #bcbebf; /* Change: Slightly darker purple on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+button:disabled {
+  /* Change: Semi-transparent version of the light purple for better contrast */
+  background-color: rgba(231, 225, 239, 0.4); 
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Added border for better definition */
+  color: var(--color-text-secondary); /* Ensure text is visible */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.secondary-button {
+  background-color: transparent;
+  border: 1px solid var(--color-text-secondary);
+  color: var(--color-text-secondary);
+}
+
+.secondary-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+/* Result box styling */
+.result-box {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--color-bg-card);
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.result-box h2 {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+
+.result-box p {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.result-box strong {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.result-box .text-red-300 {
+  color: #fca5a5;
+}
+
+.result-box .whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+/* index.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Apply font globally */
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+
+/* Fonts (requires importing in index.html) */
+/*
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+*/
+/* Back link */
+a {
+  color: #e2c97e;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}

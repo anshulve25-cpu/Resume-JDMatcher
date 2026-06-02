@@ -1,0 +1,47 @@
+# Node.js dependencies
+client/node_modules
+server/node_modules
+
+# Environment variables
+.env
+
+# Build outputs
+client/dist
+client/build
+# Environment variables
+.env
+*.env
+
+# Node.js
+node_modules/
+
+# Build folders
+dist/
+build/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Python virtual environments
+venv/
+.venv/
+
+# Uploads
+uploads/
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+server/uploads/
+
+service_account.json
+server/service_account.json
+.env
